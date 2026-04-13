@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { Route, Routes, useNavigate, Outlet } from 'react-router-dom'
+import { Route, Routes, useNavigate, Outlet, Navigate } from 'react-router-dom'
 import Layout from './Components/Layout';
 import Login from './Components/Login'
 import SignUp from './Components/SignUp'
@@ -36,11 +36,11 @@ function App() {
     navigate('/login', {replace: true})
   }
 
-  const ProtectedLayout = () => {
+  const ProtectedLayout = () => (
     <Layout user={currentUser} onLogout={handleLogout}>
       <Outlet></Outlet>
     </Layout>
-  }
+  )
 
   return (
     <>
@@ -56,7 +56,14 @@ function App() {
             <SignUp onSubmit={handleAuthSubmit} onSwitchMode={() => navigate('/login')}></SignUp>
           </div>}></Route>
 
-          <Route path='/' element={<Layout></Layout>}></Route>
+          <Route element={currentUser ? <ProtectedLayout></ProtectedLayout> : <Navigate to='/login' replace ></Navigate> }>
+            <Route path='/' element={<Dashboard></Dashboard>}></Route>
+            <Route path='/pending' element={<PendingPage></PendingPage>}></Route>
+            <Route path='/complete' element={<CompletePage></CompletePage>}></Route>
+            <Route path='/profile' element={<Profile user={currentUser} setCurrentUser={setCurrentUser} onLogout={handleLogout}></Profile>}></Route>
+          </Route>
+
+          <Route path='*' element={<Navigate to={currentUser ? '/' : '/login'} replace></Navigate>}></Route>
         </Routes>
     </>
   )
