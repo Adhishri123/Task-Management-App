@@ -1,15 +1,3 @@
-// import { Mail, User } from "lucide-react"
-
-// export const FIELDS = [
-//     { name: "name", type: "text", placeholder: "Full Name", icon: User},
-//     { name: "email", type: "email", placeholder: "Email", icon: Mail},
-//     { name: "password", type: "password", placeholder: "Password", icon: Lock},
-// ]
-
-// export const Inputwrapper = "flex items-center border border-purple-100 rounded-lg px-3 py-2.5 focus-within:ring-2 focus-within:ring-purple-500 "
-// export const MESSAGE_SUCCESS = "bg-green-50 text-green-600 p-3 rounded-lg text-sm mb-4 border border-green-100"
-// export const MESSAGE_ERROR = "bg-red-50 text-red-600 p-3 rounded-lg text-sm mb-4 border border-red-100"
-
 import {
     User, Mail, Home,
     ListChecks,
